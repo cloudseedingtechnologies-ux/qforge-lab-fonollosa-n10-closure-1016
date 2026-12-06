@@ -1,0 +1,124 @@
+{
+  "QPU": false,
+  "clay_proof": 0,
+  "cumulative_contiguous_range": [
+    569,
+    1015
+  ],
+  "settled_N_min_10": 1016,
+  "status_label": "CONDITIONAL_EXACT_SETTLEMENT_N_min_10_eq_1016",
+  "bands": [
+    {
+      "tag": "round27",
+      "path_alias": "qforge-lab/.../fon10_per_modulus.jsonl",
+      "sha256": "035c7edd5ca7a47fab4ca6bf58c4e340aaa293a11042710a0ea78babae984195",
+      "bytes": 50941,
+      "sample_N": [
+        569,
+        570,
+        571,
+        638,
+        639,
+        640
+      ]
+    },
+    {
+      "tag": "round28",
+      "path_alias": "qforge-lab/.../fon10_per_modulus_641_plus.jsonl",
+      "sha256": "a0b7367a44b639cae4208985b2f57bef54809f80c06ea67ffebdc36a030a0666",
+      "bytes": 50614,
+      "sample_N": [
+        641,
+        642,
+        643,
+        698,
+        699,
+        700
+      ]
+    },
+    {
+      "tag": "round29",
+      "path_alias": "qforge-lab/.../fon10_per_modulus_701_plus.jsonl",
+      "sha256": "971b3aaafbf7a53ca7cc45ee1c9c759430b78bef213995a86085afcaa2667e26",
+      "bytes": 49632,
+      "sample_N": [
+        701,
+        702,
+        703,
+        753,
+        754,
+        755
+      ]
+    },
+    {
+      "tag": "round30",
+      "path_alias": "qforge-lab/.../fon10_per_modulus_756_plus.jsonl",
+      "sha256": "1e06006e5a13730d102f5da4268e50f748be12d9b1ac6778c1ac19b734cbe963",
+      "bytes": 40832,
+      "sample_N": [
+        756,
+        757,
+        758,
+        798,
+        799,
+        800
+      ]
+    },
+    {
+      "tag": "round31",
+      "path_alias": "qforge-lab/.../fon10_per_modulus_801_plus.jsonl",
+      "sha256": "f490404dd4b4759b5bba16c01134fcb752ae8234210e3e202dc808c648dbc034",
+      "bytes": 45464,
+      "sample_N": [
+        801,
+        802,
+        803,
+        848,
+        849,
+        850
+      ]
+    },
+    {
+      "tag": "round32",
+      "path_alias": "qforge-lab/.../fon10_per_modulus_851_plus.jsonl",
+      "sha256": "da5e029eeb1bfc0e80d90a0c2b1eac91f08125b8bd7ea346f194b235a35aa812",
+      "bytes": 27975,
+      "sample_N": [
+        851,
+        852,
+        853,
+        898,
+        899,
+        900
+      ]
+    },
+    {
+      "tag": "round33",
+      "path_alias": "qforge-lab/.../fon10_per_modulus_901_plus.jsonl",
+      "sha256": "fc6da8f8780be0c1e3169676fd2df57580d2bcf2503398caf7e1fa7a99d36e93",
+      "bytes": 46152,
+      "sample_N": [
+        901,
+        902,
+        903,
+        958,
+        959,
+        960
+      ]
+    },
+    {
+      "tag": "round34",
+      "path_alias": "qforge-lab/.../fon10_per_modulus_961_1015.jsonl",
+      "sha256": "16f75756066c6401362d758f399cb2a4f1d06728edad9fdd885875263c13992c",
+      "bytes": 46876,
+      "sample_N": [
+        961,
+        962,
+        963,
+        1013,
+        1014,
+        1015
+      ]
+    }
+  ]
+}

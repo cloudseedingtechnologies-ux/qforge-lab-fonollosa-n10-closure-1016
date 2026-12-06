@@ -1,0 +1,41 @@
+{
+  "QPU": false,
+  "campaign": "Campaign 34 (round34-2026-12-05)",
+  "cert_path": "/home/anthony/projects/qforge-atlas/external/antigravity-lane/round34-2026-12-05/AJ2/AJ2.1/ANTIGRAVITY_AJ2_1_CERTIFIED.json",
+  "cert_sha256": "0eca574239fe903d8ff017d8aab7ba18912770040260d4d445dcae0cb30e00e3",
+  "clay_proof": 0,
+  "evidence_gate_v5": {
+    "accepted": true,
+    "reasons": [],
+    "source": ""
+  },
+  "headline": {
+    "blind_controls_passed": "5/5 (incl. unseeded N=1016 canonical HIT [0,1,3,7,15,31,63,127,255,511])",
+    "cumulative_contiguous_range_569_1015": [
+      569,
+      1015
+    ],
+    "cumulative_moduli_closed": 447,
+    "independent_sitjar_fon_replays": "N=971 (found=0) and N=997 (found=0) agree 100% with RTX 3090",
+    "new_contiguous_range": [
+      961,
+      1015
+    ],
+    "new_moduli_closed": 55,
+    "settled_N_min_10": 1016,
+    "status_label": "CONDITIONAL_EXACT_SETTLEMENT_N_min_10_eq_1016"
+  },
+  "limitations": [
+    "Conditional exact settlement: GPU-engine-trusted outside the CPU-replayed moduli (N=971, N=997 via sitjar_fon); all mathematical pruning laws are Lean 4.36.0 + nanoda_bin proved.",
+    "Classical exhaustive search only (QPU=false, clay_proof=0)."
+  ],
+  "milestone": "AJ2.1",
+  "mutants_killed": "4/4",
+  "sealed_utc": "2026-12-06T11:11:13Z",
+  "status": "STANDS",
+  "uploaded": false,
+  "verifier": "/home/anthony/projects/qforge-atlas/external/antigravity-lane/round34-2026-12-05/AJ2/AJ2.1/verify_aj2_1.py",
+  "verifier_B_eq_BO": true,
+  "verifier_output_B": "VERIFY_OK AJ2.1 status=CONDITIONAL_EXACT_SETTLEMENT_N_min_10_eq_1016 range=961..1015(55/55_log_sha) controls=5/5 sitjar=N971,N997 bindings=2/2 bare_asserts=0",
+  "verifier_sha256": "b01a8248e0ad41f11a03562ad0d2725aa5dacd1dbde53cf2fff571be44302858"
+}
