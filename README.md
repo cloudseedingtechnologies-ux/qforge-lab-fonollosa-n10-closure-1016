@@ -1,32 +1,63 @@
 # qforge-lab-fonollosa-n10-closure-1016
 
-Finite lab closure for Fonollosa `N_min(10)` from the qforge-lab Campaign 34 AJ2.1 band.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-## Status labels (read carefully)
+Finite-experiment package for the Fonollosa `N_min(10)` question: sealed per-modulus GPU receipts for `N∈[961..1015]`, a cumulative empty chain back to `N=569`, and independent `sitjar_fon` spot replays. Scope is explicitly a **conditional exact settlement**, not an unconditional analytic theorem.
 
-- **Claim ceiling:** `CONDITIONAL_EXACT_SETTLEMENT_N_min_10_eq_1016`
-- **Settled value under those conditions:** `N_min(10) = 1016`
-- **Guardrails:** `QPU = false` | `clay_proof = 0` | no RSA/AES compromise claims
-- **Hardware aliases:** results produced on `node-b` (audit/replay) / lab cluster `qforge-lab`; pushes from `node-a`
+Classical CPU verification of sealed GPU receipts; no quantum hardware used in the verification path described here.
 
-### Exact conditions of the conditional settlement
+## Key results
 
-1. Contiguous EMPTY moduli `N ∈ [961..1015]` (`55/55`) under the sealed `fon10_sm86_closure_v2` GPU engine + prefix generator checkpoint binding in `receipts/ANTIGRAVITY_AJ2_1_CERTIFIED.json`.
-2. Cumulative gap-free EMPTY chain `N ∈ [569..1015]` (`447` moduli) assembled from prior sealed bands (see `chain/CHAIN_569_1015_MANIFEST.json`).
-3. Independent `sitjar_fon` spot replays at `N=971` and `N=997` both report `found=0` (logs under `sitjar/`).
-4. Part A control suite (5/5) and zero overflow flags as recorded in the certified JSON.
-5. This is a **finite-experiment / conditional exact settlement**, not a Clay/Millennium proof (`clay_proof = 0`).
+| Item | Value | Framing | Source |
+|---|---|---|---|
+| Settled value | `N_min(10) = 1016` | **CONDITIONAL_EXACT_SETTLEMENT_N_min_10_eq_1016** | `receipts/ANTIGRAVITY_AJ2_1_CERTIFIED.json` |
+| Band `961..1015` | 55/55 EMPTY | sealed GPU + verified logs | `fon10_per_modulus_961_1015.jsonl` |
+| Cumulative `569..1015` | gap-free EMPTY (447 moduli) | chain of sealed bands | `chain/CHAIN_569_1015_MANIFEST.json` |
+| sitjar spots | `N=971,997` found=0 | independent CPU replay logs | `sitjar/` |
+| Controls | Part A 5/5 + zero overflow flags | sealed receipt | `receipts/ANTIGRAVITY_AJ2_1_CERTIFIED.json` |
 
-## Contents
+## How to verify
 
-- `fon10_per_modulus_961_1015.jsonl` — per-modulus AJ2.1 receipts
+```bash
+python3 verifier/verify_aj2_1.py
+python3 -c "import json; print(json.load(open('receipts/ANTIGRAVITY_AJ2_1_CERTIFIED.json'))['status_label'], json.load(open('receipts/ANTIGRAVITY_AJ2_1_CERTIFIED.json'))['settled_N_min_10'])"
+```
+
+## Layout
+
+- `fon10_per_modulus_961_1015.jsonl` — AJ2.1 band
+- `chain/` — earlier bands + manifest
+- `sitjar/` — spot-replay logs
+- `verifier/` — `verify_aj2_1.py`
 - `receipts/` — certified + receipt JSON
-- `verifier/verify_aj2_1.py` — independent verifier
-- `chain/` — band jsonls + manifest covering `569..1015`
-- `sitjar/` — `N=971` / `N=997` spot-replay logs
 
-## Non-claims
+## Scope and limits
 
-- Does **not** claim an unconditional analytic proof of `N_min(10)`.
-- Does **not** claim RSA/AES cryptanalysis or any cipher break.
-- Does **not** claim QPU execution (`QPU = false`).
+- Conditions of the settlement are those recorded in the certified JSON (engine checkpoint binding, contiguous EMPTY bands, sitjar agreement, controls).
+- Not an unconditional closed-form proof of `N_min(10)`.
+
+## Related repos
+
+Other public `qforge-lab-*` packages in this org:
+
+- [qforge-lab-ai22-lean-affine-fonollosa](https://github.com/cloudseedingtechnologies-ux/qforge-lab-ai22-lean-affine-fonollosa) — Lean formalizations of an affine short discrete-log collision lemma and a Fonollosa upper-bound statement
+- [qforge-lab-bb-circuits](https://github.com/cloudseedingtechnologies-ux/qforge-lab-bb-circuits) — Circuit-level checks for bivariate-bicycle qLDPC codes (schedules, Stim, DRAT)
+- [qforge-lab-bb-codes](https://github.com/cloudseedingtechnologies-ux/qforge-lab-bb-codes) — Independent distance lower/upper checks for BB-144 and BB-192
+- [qforge-lab-bb-w7-asymmetric-c34prep](https://github.com/cloudseedingtechnologies-ux/qforge-lab-bb-w7-asymmetric-c34prep) — Asymmetric weight-7 bivariate-bicycle constructions and prep artifacts
+- [qforge-lab-bh4-catalog](https://github.com/cloudseedingtechnologies-ux/qforge-lab-bh4-catalog) — Catalog of BH4-related finite constructions and checkers
+- [qforge-lab-carbon-lean-c34prep](https://github.com/cloudseedingtechnologies-ux/qforge-lab-carbon-lean-c34prep) — Carbon/Cobalt Lean 4.36 dual-kernel proof suite (#1–#38)
+- [qforge-lab-fonollosa-n10-641-755](https://github.com/cloudseedingtechnologies-ux/qforge-lab-fonollosa-n10-641-755) — Fonollosa N_min(10) band receipts for moduli 641–755
+- [qforge-lab-lean-fonollosa-bb](https://github.com/cloudseedingtechnologies-ux/qforge-lab-lean-fonollosa-bb) — Lean + ledger tooling around Fonollosa / BB finite results
+- [qforge-lab-lean-qpe](https://github.com/cloudseedingtechnologies-ux/qforge-lab-lean-qpe) — Lean formalizations of QPE coset law and Shor end-to-end lemmas
+- [qforge-lab-nonabelian-2bga-w8-sl2f8-z127](https://github.com/cloudseedingtechnologies-ux/qforge-lab-nonabelian-2bga-w8-sl2f8-z127) — Non-abelian 2BGA / SL(2,F8) distance frontier (exact and upper bounds)
+- [qforge-lab-nonabelian-frobenius-bb-w7](https://github.com/cloudseedingtechnologies-ux/qforge-lab-nonabelian-frobenius-bb-w7) — Non-abelian Frobenius BB codes with exact zero-DRAT distances
+- [qforge-lab-shor-credit-study](https://github.com/cloudseedingtechnologies-ux/qforge-lab-shor-credit-study) — Finite classical Shor post-processing credit study with null baselines
+- [qforge-lab-starlight-30q-frobenius-v164](https://github.com/cloudseedingtechnologies-ux/qforge-lab-starlight-30q-frobenius-v164) — ≤30-qubit classical Frobenius statevector kernels + V164 exact-integer LLL
+- [qforge-lab-starlight-lightning](https://github.com/cloudseedingtechnologies-ux/qforge-lab-starlight-lightning) — Starlight/Lightning quantum-language and simulation stack artifacts
+- [qforge-lab-symons192-exact-d16-closure](https://github.com/cloudseedingtechnologies-ux/qforge-lab-symons192-exact-d16-closure) — EXACT distance d=16 closure for Symons-192 [[192,20]]
+- [qforge-lab-symons192-w15-cover-c33](https://github.com/cloudseedingtechnologies-ux/qforge-lab-symons192-w15-cover-c33) — DRAT-certified d≥15 cover ledger for Symons-192 (pre-exact-d16)
+- [qforge-lab-zerospill-sm86-gpu-engines](https://github.com/cloudseedingtechnologies-ux/qforge-lab-zerospill-sm86-gpu-engines) — Zero-spill sm_86 GPU engines: live Fonollosa beachhead + pre-silicon stacks
+
+## License
+
+MIT — see [`LICENSE`](LICENSE).
